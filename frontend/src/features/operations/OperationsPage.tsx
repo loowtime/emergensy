@@ -8,7 +8,6 @@ import {
   IconPrinter,
   IconPlus,
   IconRefresh,
-  IconShieldCheck,
   IconTrash,
   IconUserCheck,
 } from '@tabler/icons-react'
@@ -247,7 +246,6 @@ export function OperationsPage({ token, events, onSessionExpired, onNotice }: Pr
     <section className="operations-page" aria-labelledby="operations-title">
       <header className="operations-header">
         <div>
-          <div className="operations-eyebrow"><IconShieldCheck size={15} /> EINSATZFÜHRUNG · FORSCHUNGSPROTOTYP</div>
           <h1 id="operations-title">Einsatzführung</h1>
           <p>Gemeinsamer Führungsrhythmus, klare Zuständigkeiten und überprüfbare Aufträge für die gewählte Lage.</p>
         </div>

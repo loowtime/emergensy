@@ -511,8 +511,7 @@ export function StaffProtocolPage({ token, onSessionExpired, onNotice }: Props) 
     <section className="staff-protocol-page" aria-labelledby="staff-protocol-title">
       <header className="staff-protocol-header">
         <div>
-          <div className="protocol-eyebrow"><IconShieldCheck size={15} /> STABSARBEIT · LAGEZENTRUM HAMBURG</div>
-          <h1 id="staff-protocol-title">Stabsprotokoll</h1>
+                    <h1 id="staff-protocol-title">Stabsprotokoll</h1>
           <p>Geführte Dokumentation von Lage, Risiken, Beschlüssen und operativen Maßnahmen.</p>
         </div>
         <div className="protocol-header-actions">

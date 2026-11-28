@@ -215,6 +215,17 @@ body,
 .severity-label--info { background: var(--accent-soft); color: var(--accent); }
 .status-control { color: var(--muted); }
 
+.btn-primary {
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-bg: var(--accent-strong);
+  --bs-btn-hover-border-color: var(--accent-strong);
+  --bs-btn-active-bg: var(--accent-strong);
+  --bs-btn-active-border-color: var(--accent-strong);
+  --bs-btn-disabled-bg: var(--accent);
+  --bs-btn-disabled-border-color: var(--accent);
+}
+
 .backend-card {
   gap: 8px;
   margin: 10px;

@@ -13,7 +13,7 @@
   justify-content: space-between;
   padding: clamp(28px, 4vw, 58px);
   border-right: 1px solid var(--line);
-  background: var(--accent-soft);
+  background: var(--canvas);
   color: var(--ink);
 }
 
@@ -180,11 +180,18 @@
   display: flex;
   width: 100%;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   margin-top: 2px;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
 }
 
-.login-submit span { font-size: 15px; }
+.login-submit:hover:not(:disabled) {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: #fff;
+}
 
 .login-demo-note {
   display: flex;

@@ -211,7 +211,7 @@ function App() {
           <>
         <section className="page-heading">
           <div>
-            <div className="eyebrow"><span className="live-dot" /> FORSCHUNGSPROTOTYP · HAMBURG</div>
+            <div className="eyebrow"><span className="live-dot" /> Lagezentrum Hamburg</div>
             <h1>Lageübersicht</h1>
             <p className="heading-subtitle">Strukturierte Erfassung und Auswertung von Ereignislagen.</p>
           </div>

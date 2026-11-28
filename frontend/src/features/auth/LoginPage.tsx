@@ -31,7 +31,7 @@ export function LoginPage({ error, onLogin }: Props) {
           <span>RISKPILOT <small>HAMBURG</small></span>
         </a>
         <div className="login-story-copy">
-          <span className="login-kicker">FORSCHUNGSPROTOTYP · 01</span>
+          <span className="login-kicker">Forschungsprototyp</span>
           <h1>Lage- und<br />Ereignismanagement</h1>
           <p>Lokaler Prototyp zur strukturierten Erfassung und Auswertung von Ereignislagen in Hamburg.</p>
         </div>
@@ -49,7 +49,7 @@ export function LoginPage({ error, onLogin }: Props) {
               <label className="form-label">Passwort<input className="form-control" autoComplete="current-password" required type="password" value={password} onChange={(change) => setPassword(change.target.value)} placeholder="Passwort" /></label>
               {error && <p className="form-error alert alert-danger" role="alert">{error}</p>}
               <button className="login-submit btn btn-primary" type="submit" disabled={isSubmitting}>
-                {isSubmitting ? 'Anmeldung läuft …' : 'Sicher anmelden'} <span>→</span>
+                {isSubmitting ? 'Anmeldung läuft …' : 'Sicher anmelden'}
               </button>
             </form>
             {import.meta.env.DEV && (
@@ -58,7 +58,7 @@ export function LoginPage({ error, onLogin }: Props) {
                 <span><strong>Lokaler Demo-Zugang</strong><br />Benutzername: admin · Passwort: admin</span>
               </div>
             )}
-            <p className="login-security-note">Demonstrationsbetrieb, nicht für den produktiven Einsatz vorgesehen. Nach fünf Fehlversuchen wird die Anmeldung vorübergehend gesperrt.</p>
+            <p className="login-security-note">Demonstrationsbetrieb, nicht für den produktiven Einsatz vorgesehen. Fehlversuche verlangsamen die Anmeldung schrittweise.</p>
           </div>
         </div>
         <div className="login-side-footer"><span>RISKPILOT · FORSCHUNGSPROTOTYP</span><span>VERSION 0.1</span></div>
