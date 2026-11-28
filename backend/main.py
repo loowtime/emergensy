@@ -68,8 +68,15 @@ validate_security_configuration(RISKPILOT_ENV, ADMIN_USERNAME, ADMIN_PASSWORD)
 
 SESSION_TTL_SECONDS = 2 * 60 * 60
 LOGIN_WINDOW_SECONDS = 15 * 60
-LOGIN_LOCK_SECONDS = 15 * 60
-MAX_LOGIN_ATTEMPTS = 5
+LOGIN_FAIL_DELAY_SECONDS = 0.5
+LOGIN_FAIL_DELAY_MAX_ATTEMPTS = 10
+
+
+def login_failure_delay(attempts: int) -> float:
+    """Delay before a failed-login response; correct credentials bypass it."""
+    return min(max(attempts, 0), LOGIN_FAIL_DELAY_MAX_ATTEMPTS) * LOGIN_FAIL_DELAY_SECONDS
+
+
 HAMBURG_BOUNDS = (53.39, 53.75, 9.73, 10.33)
 active_sessions: dict[str, float] = {}
 active_sessions_lock = threading.Lock()
@@ -562,21 +569,13 @@ def login_admin(credentials: AdminLogin, request: Request):
     with closing(get_connection()) as connection:
         connection.execute("BEGIN IMMEDIATE")
         attempt = connection.execute(
-            "SELECT attempts, window_started_at, locked_until FROM login_attempts WHERE client_key = ?",
+            "SELECT attempts, window_started_at FROM login_attempts WHERE client_key = ?",
             (client_key,),
         ).fetchone()
         connection.execute(
-            "DELETE FROM login_attempts WHERE window_started_at < ? AND locked_until <= ?",
-            (now - LOGIN_WINDOW_SECONDS, now),
+            "DELETE FROM login_attempts WHERE window_started_at < ?",
+            (now - LOGIN_WINDOW_SECONDS,),
         )
-        if attempt and attempt["locked_until"] > now:
-            retry_after = int(attempt["locked_until"] - now) + 1
-            connection.rollback()
-            raise HTTPException(
-                status_code=429,
-                detail="Zu viele Anmeldeversuche. Bitte später erneut versuchen.",
-                headers={"Retry-After": str(retry_after)},
-            )
 
         username_matches = secrets.compare_digest(
             credentials.username.encode("utf-8"), ADMIN_USERNAME.encode("utf-8")
@@ -592,23 +591,18 @@ def login_admin(credentials: AdminLogin, request: Request):
             else:
                 attempts = 1
                 window_started_at = now
-            locked_until = now + LOGIN_LOCK_SECONDS if attempts >= MAX_LOGIN_ATTEMPTS else 0
             connection.execute(
                 """INSERT INTO login_attempts (client_key, attempts, window_started_at, locked_until)
-                   VALUES (?, ?, ?, ?)
+                   VALUES (?, ?, ?, 0)
                    ON CONFLICT(client_key) DO UPDATE SET
                        attempts = excluded.attempts,
-                       window_started_at = excluded.window_started_at,
-                       locked_until = excluded.locked_until""",
-                (client_key, attempts, window_started_at, locked_until),
+                       window_started_at = excluded.window_started_at""",
+                (client_key, attempts, window_started_at),
             )
             connection.commit()
-            if locked_until:
-                raise HTTPException(
-                    status_code=429,
-                    detail="Zu viele Anmeldeversuche. Anmeldung ist 15 Minuten gesperrt.",
-                    headers={"Retry-After": str(LOGIN_LOCK_SECONDS)},
-                )
+            delay = login_failure_delay(attempts)
+            if delay:
+                time.sleep(delay)
             logger.warning("failed login attempt from %s", request_client_key(request))
             raise HTTPException(status_code=401, detail="Benutzername oder Passwort falsch")
         connection.execute("DELETE FROM login_attempts WHERE client_key = ?", (client_key,))
