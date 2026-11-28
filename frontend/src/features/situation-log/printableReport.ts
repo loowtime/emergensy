@@ -79,7 +79,7 @@ export function createPrintableSituationReport(
     align-items: center;
     justify-content: space-between;
     padding: 14px 5vw;
-    background: #172722;
+    background: #12263f;
     color: #fff;
   }
 
@@ -87,8 +87,8 @@ export function createPrintableSituationReport(
     padding: 10px 16px;
     border: 0;
     border-radius: 6px;
-    background: #e6a16d;
-    color: #172722;
+    background: #0f4c81;
+    color: #12263f;
     cursor: pointer;
     font-weight: 700;
   }
@@ -98,18 +98,18 @@ export function createPrintableSituationReport(
     margin: 32px auto;
     padding: 52px 64px;
     background: #fff;
-    box-shadow: 0 6px 30px #17272218;
+    box-shadow: 0 6px 30px #12263f18;
   }
 
   .eyebrow {
-    color: #527362;
+    color: #5d686f;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: .13em;
   }
 
   .meta {
-    color: #66776d;
+    color: #5d686f;
     font-size: 13px;
     line-height: 1.8;
   }
@@ -122,13 +122,13 @@ export function createPrintableSituationReport(
     gap: 12px;
     margin: 28px 0;
     padding: 14px 0;
-    border-block: 1px solid #dfe6df;
+    border-block: 1px solid #dcdfe2;
     font-size: 13px;
   }
 
   .entry {
     padding: 18px 0;
-    border-bottom: 1px solid #e6ebe6;
+    border-bottom: 1px solid #dcdfe2;
     break-inside: avoid;
   }
 
@@ -140,25 +140,25 @@ export function createPrintableSituationReport(
     gap: 12px;
   }
 
-  .entry header { color: #77867d; font-size: 12px; }
+  .entry header { color: #5d686f; font-size: 12px; }
   .entry p { line-height: 1.65; overflow-wrap: anywhere; }
-  .entry footer { color: #718077; font-size: 11px; }
+  .entry footer { color: #8a939a; font-size: 11px; }
 
   .badge {
     padding: 4px 8px;
     border-radius: 4px;
-    background: #edf3ee;
-    color: #466a54;
+    background: #e2eee6;
+    color: #22663f;
     font-size: 11px;
     font-weight: 700;
   }
 
-  .badge-decision { background: #f1eef8; color: #67558a; }
-  .badge-measure { background: #fff3e5; color: #93621b; }
-  .badge-resource { background: #eaf3f6; color: #3c7282; }
-  .badge-handover { background: #eaf0f8; color: #416286; }
-  .empty { padding: 30px 0; color: #77867d; }
-  .notice { margin-top: 30px; color: #718077; font-size: 11px; }
+  .badge-decision { background: #e3ecf4; color: #0b3a63; }
+  .badge-measure { background: #f4ecda; color: #9a6506; }
+  .badge-resource { background: #e3ecf4; color: #0f4c81; }
+  .badge-handover { background: #e2eee6; color: #0b3a63; }
+  .empty { padding: 30px 0; color: #5d686f; }
+  .notice { margin-top: 30px; color: #8a939a; font-size: 11px; }
 
   @media print {
     :root { background: #fff; }

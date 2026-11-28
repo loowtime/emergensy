@@ -1,31 +1,46 @@
 :root {
-  font-family: 'Inter Variable', Inter, system-ui, sans-serif;
-  color: #202b36;
-  background: #f3f5f7;
+  font-family: -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  color: #1c2226;
+  background: #e7e9ea;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-weight: 400;
-  --ink: #202b36;
-  --muted: #667382;
-  --line: #d9e0e6;
+  --ink: #1c2226;
+  --muted: #5d686f;
+  --faint: #8a939a;
+  --line: #c3c9cd;
+  --line-soft: #dcdfe2;
   --surface: #fff;
-  --canvas: #f3f5f7;
-  --accent: #245b7a;
-  --accent-soft: #e8eff4;
-  --green: #426d5d;
-  --danger: #a64b45;
-  --mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
-  --bs-font-sans-serif: 'Inter Variable', Inter, system-ui, sans-serif;
+  --canvas: #e7e9ea;
+  --accent: #0f4c81;
+  --accent-strong: #0b3a63;
+  --accent-soft: #e3ecf4;
+  --ok: #22663f;
+  --ok-soft: #e2eee6;
+  --warn: #9a6506;
+  --warn-soft: #f4ecda;
+  --danger: #a8271d;
+  --danger-soft: #f4e2df;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --radius: 2px;
+  --bs-font-sans-serif: -apple-system, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
   --bs-body-font-family: var(--bs-font-sans-serif);
   --bs-body-color: var(--ink);
   --bs-body-bg: var(--canvas);
-  --bs-primary-hue: 202;
-  --bs-primary-saturation: 54%;
-  --bs-navy-hue: 202;
-  --bs-navy-saturation: 54%;
+  --bs-primary-hue: 206;
+  --bs-primary-saturation: 79%;
+  --bs-navy-hue: 206;
+  --bs-navy-saturation: 79%;
   --bs-border-color: var(--line);
+  --bs-border-radius-sm: var(--radius);
+  --bs-border-radius-lg: var(--radius);
+  --bs-border-radius-xl: var(--radius);
+  --bs-border-radius-2xl: var(--radius);
+  --bs-border-radius-pill: var(--radius);
+  --bs-border-radius: var(--radius);
+  --bs-badge-border-radius: var(--radius);
 }
 
 * {
@@ -58,7 +73,7 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 3px;
+  outline-offset: 2px;
 }
 
 #root {
